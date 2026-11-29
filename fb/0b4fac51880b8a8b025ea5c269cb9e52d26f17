@@ -1,0 +1,22 @@
+tests/test_dbn_classification_targets.py
+  s_b4322929df6c86::t_d064e39cdd3dd6 1-15,18-20,22-35,38-93
+  s_b4322929df6c86::t_3090de920593bd 16-17,21,36-37
+example/dbn_digits/supervised_dbn_digits.py
+  s_b4322929df6c86::t_43a0ec7b816740 17,152
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "fb0b4fac51880b8a8b025ea5c269cb9e52d26f17",
+  "prompts": {},
+  "sessions": {
+    "s_b4322929df6c86": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a225fa-caba-7110-bac7-973684e672f8",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "coder999o <soft_99@126.com>"
+    }
+  }
+}
