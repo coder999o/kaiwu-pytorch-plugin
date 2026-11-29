@@ -1,0 +1,23 @@
+docs/source/theoretical-foundations/kpp-theoretical-foundations-bm-restricted.md
+  s_b4322929df6c86::t_c45ceeb12602fc 189,191
+docs/locale/en/LC_MESSAGES/source/theoretical-foundations/kpp-theoretical-foundations-bm-restricted.po
+  s_b4322929df6c86::t_c45ceeb12602fc 617,619-621,624,626-628,632-634,636-638
+docs/locale/zh_CN/LC_MESSAGES/source/theoretical-foundations/kpp-theoretical-foundations-bm-restricted.po
+  s_b4322929df6c86::t_c45ceeb12602fc 541,543-545,549,553-555,557-559
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "086c20bd741fc7cf81e406ef5f28a0c31db3d163",
+  "prompts": {},
+  "sessions": {
+    "s_b4322929df6c86": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a225fa-caba-7110-bac7-973684e672f8",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "coder999o <soft_99@126.com>"
+    }
+  }
+}
