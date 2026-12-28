@@ -85,16 +85,16 @@ class RBMRunner(TransformerMixin, BaseEstimator):
         """
         生成图片
         Args:
-            X: 形状为 (20, size * size) 的数组
+            X: 形状为 (n, size * size) 的数组
         Returns：
-            拼接后的大图像，形状为 (8, 20 * size)
+            拼接后的大图像，形状为 (size, n * size)
         """
 
         plt.rcParams["image.cmap"] = "gray"
         # 先将每个数字的特征向量还原为8x8图像
-        digits = X.reshape(20, size, size)  # 形状：(20, 8, 8)
-        # 将20个8x8的图片横向拼接
-        image = np.hstack(digits)  # 形状：(8, 160)
+        digits = X.reshape(len(X), size, size)
+        # 将本批图片横向拼接
+        image = np.hstack(digits)
         return image
 
     def fit(self, X, y=None):  # 修改接口以符合scikit-learn约定
@@ -160,15 +160,12 @@ class RBMRunner(TransformerMixin, BaseEstimator):
                         )
 
                         if self.plot_img:
-                            display_samples = (
-                                rbm.sample(self.sampler)
-                                .cpu()
-                                .numpy()[:20, : rbm.num_visible]
-                            )
+                            # 复用本批负相样本，避免绘图改变后续采样序列。
+                            display_samples = s[:20, : rbm.num_visible].detach().cpu().numpy()
                             # 生成样本
                             plt.figure(figsize=(16, 2))
                             plt.imshow(self.gen_digits_image(display_samples, 8))
-                            plt.title(f"Generated samples at iteration {iteration}")
+                            plt.title(f"Negative-phase samples at iteration {iteration}")
                             plt.show()
                             _, axes = plt.subplots(1, 2)
                             axes[0].imshow(rbm.quadratic_coef.detach().cpu().numpy())
